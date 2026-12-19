@@ -104,11 +104,13 @@ jobs:
         name: build-failure-log
         path: make.log
 
-    - name : Trim artifact (keep firmware only, drop SDK)
+    - name : Trim artifact (keep K2P firmware only)
       run: |
-        rm -rf x-wrt/rom/sdk
-        du -sh x-wrt/rom/ || true
-        ls x-wrt/rom/ | head -20
+        cd x-wrt/rom
+        rm -rf sdk index.html
+        find . -maxdepth 1 -type f ! -name '*phicomm_k2p*' ! -name 'sha256sums.txt' ! -name 'map.list' -delete
+        du -sh . || true
+        ls -la
 
     - name : Upload artifact
       uses: actions/upload-artifact@v4
