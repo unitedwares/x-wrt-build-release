@@ -70,6 +70,12 @@ jobs:
     - name: Clone source code
       run: git clone --depth 1 --branch "$(cat release.tag)" https://github.com/x-wrt/x-wrt.git
 
+    - name: Apply local patches
+      run: |
+        mkdir -p x-wrt/package/kernel/mt76/patches
+        cp patches/*.patch x-wrt/package/kernel/mt76/patches/
+        ls -l x-wrt/package/kernel/mt76/patches/
+
     - name: Update feeds
       run: cd x-wrt && ./scripts/feeds update -a
 
