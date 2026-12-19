@@ -1,17 +1,17 @@
 diff --git a/rom/lede/config.ramips-mt7621 b/rom/lede/config.ramips-mt7621
-index 0d5a169..71d7b79 100644
+index 6ee6249..2daf4dd 100644
 --- a/rom/lede/config.ramips-mt7621
 +++ b/rom/lede/config.ramips-mt7621
-@@ -609,7 +609,7 @@ CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_openfi_5pro="apk-openssl aria
+@@ -606,7 +606,7 @@ CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_openfi_5pro="apk-openssl aria
  CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_d-team_pbr-m1=y
  CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_d-team_pbr-m1="apk-mbedtls blockd block-mount chat comgt comgt-ncm dawn ip-bridge kmod-ata-ahci kmod-ata-core kmod-cfg80211 kmod-crypto-ccm kmod-crypto-chacha20poly1305 kmod-crypto-cmac kmod-crypto-crc32c kmod-crypto-ctr kmod-crypto-ecb kmod-crypto-gcm kmod-crypto-geniv kmod-crypto-gf128 kmod-crypto-ghash kmod-crypto-seqiv kmod-fs-autofs4 kmod-fs-exfat kmod-fs-ext4 kmod-fs-ksmbd kmod-fs-msdos kmod-fs-netfs kmod-fs-ntfs kmod-fs-smbfs-common kmod-fs-vfat kmod-fuse kmod-gpio-button-hotplug kmod-leds-gpio kmod-lib-crc16 kmod-libphy kmod-mac80211 kmod-mii kmod-mmc kmod-mmc-mtk kmod-mt7603 kmod-mt76-core kmod-mt76x02-common kmod-mt76x2 kmod-mt76x2-common kmod-nls-cp437 kmod-nls-ucs2-utils kmod-oid-registry kmod-ovpn-backports kmod-phy-mtk-tphy kmod-scsi-core kmod-usb2 kmod-usb3 kmod-usb-common kmod-usb-core kmod-usb-ehci kmod-usb-ledtrig-usbport kmod-usb-net kmod-usb-net-cdc-ether kmod-usb-net-cdc-mbim kmod-usb-net-cdc-ncm kmod-usb-net-huawei-cdc-ncm kmod-usb-net-ipheth kmod-usb-net-qmi-wwan kmod-usb-net-rndis kmod-usb-net-rtl8152 kmod-usb-ohci kmod-usb-printer kmod-usb-serial kmod-usb-serial-option kmod-usb-serial-qualcomm kmod-usb-serial-wwan kmod-usb-storage kmod-usb-storage-extras kmod-usb-storage-uas kmod-usb-wdm kmod-usb-xhci-hcd kmod-usb-xhci-mtk ksmbd-server libgcrypt libgpg-error liblz4 liblzo libnl-core libnl-genl libqrencode libusb-1.0 luci-app-dawn luci-app-ksmbd luci-app-ledtrig-usbport luci-app-p910nd luci-app-usteer luci-i18n-dashboard-zh-cn luci-i18n-dawn-zh-cn luci-i18n-ksmbd-zh-cn luci-i18n-p910nd-zh-cn luci-i18n-usteer-zh-cn luci-mod-dashboard luci-proto-3g luci-proto-mbim luci-proto-ncm luci-proto-openvpn luci-proto-qmi luci-proto-relay luci-proto-wireguard nfs-utils openvpn-mbedtls p910nd-xwrt printer-support qrencode r8152-firmware relayd tc-tiny umbim uqmi usb-modeswitch ustp wireguard-tools wireless-regdb wpad-mbedtls wsdd2 wwan"
  CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_phicomm_k2p=y
 -CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_phicomm_k2p="apk-mbedtls dawn ip-bridge kmod-cfg80211 kmod-crypto-ccm kmod-crypto-chacha20poly1305 kmod-crypto-cmac kmod-crypto-ctr kmod-crypto-gcm kmod-crypto-geniv kmod-crypto-gf128 kmod-crypto-ghash kmod-crypto-seqiv kmod-gpio-button-hotplug kmod-hwmon-core kmod-i2c-core kmod-leds-gpio kmod-mac80211 kmod-mt7615-common kmod-mt7615e kmod-mt7615-firmware kmod-mt76-connac kmod-mt76-core kmod-ovpn-backports libgcrypt libgpg-error liblz4 liblzo libnl-core libnl-genl libqrencode luci-app-dawn luci-app-usteer luci-i18n-dashboard-zh-cn luci-i18n-dawn-zh-cn luci-i18n-usteer-zh-cn luci-mod-dashboard luci-proto-openvpn luci-proto-relay luci-proto-wireguard openvpn-mbedtls qrencode relayd tc-tiny ustp wireguard-tools wireless-regdb wpad-mbedtls"
-+
++CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_phicomm_k2p="apk-mbedtls dawn ip-bridge kmod-cfg80211 kmod-crypto-ccm kmod-crypto-chacha20poly1305 kmod-crypto-cmac kmod-crypto-ctr kmod-crypto-gcm kmod-crypto-geniv kmod-crypto-gf128 kmod-crypto-ghash kmod-crypto-seqiv kmod-gpio-button-hotplug kmod-hwmon-core kmod-i2c-core kmod-leds-gpio kmod-mac80211 kmod-mt7615-common kmod-mt7615e kmod-mt7615-firmware kmod-mt76-connac kmod-mt76-core libgcrypt libgpg-error liblz4 liblzo libnl-core libnl-genl libqrencode luci-app-dawn luci-app-usteer luci-i18n-dashboard-zh-cn luci-i18n-dawn-zh-cn luci-i18n-usteer-zh-cn luci-mod-dashboard luci-proto-relay qrencode relayd tc-tiny ustp wireless-regdb wpad-mbedtls"
  CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_planex_vr500=y
- CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_planex_vr500="apk-openssl aria2 aria2-openssl base-config-setting-ext4fs blkid blockd block-mount ca-bundle chat cloudflared comgt comgt-ncm curl dawn e2fsprogs ethtool fdisk gdisk gre ip-bridge iptables-mod-dhcpmac iptables-mod-dnetmap jool-tools-netfilter kmod-bonding kmod-crypto-acompress kmod-crypto-cbc kmod-crypto-ccm kmod-crypto-chacha20poly1305 kmod-crypto-cmac kmod-crypto-crc32c kmod-crypto-ctr kmod-crypto-deflate kmod-cryptodev kmod-crypto-ecb kmod-crypto-echainiv kmod-crypto-gcm kmod-crypto-geniv kmod-crypto-gf128 kmod-crypto-ghash kmod-crypto-seqiv kmod-fs-autofs4 kmod-fs-exfat kmod-fs-ext4 kmod-fs-ksmbd kmod-fs-msdos kmod-fs-netfs kmod-fs-ntfs kmod-fs-smbfs-common kmod-fs-vfat kmod-fuse kmod-gpio-button-hotplug kmod-ip6-vti kmod-ipsec kmod-ipsec4 kmod-ipsec6 kmod-ipt-dhcpmac kmod-ipt-dnetmap kmod-ip-vti kmod-jool-netfilter kmod-l2tp kmod-leds-gpio kmod-lib-crc16 kmod-libphy kmod-lib-zlib-deflate kmod-lib-zlib-inflate kmod-mii kmod-nat46 kmod-nls-cp437 kmod-nls-ucs2-utils kmod-oid-registry kmod-ovpn-backports kmod-phy-mtk-tphy kmod-pppol2tp kmod-scsi-core kmod-usb2 kmod-usb3 kmod-usb-common kmod-usb-core kmod-usb-ehci kmod-usb-net kmod-usb-net-asix-ax88179 kmod-usb-net-cdc-ether kmod-usb-net-cdc-mbim kmod-usb-net-cdc-ncm kmod-usb-net-huawei-cdc-ncm kmod-usb-net-ipheth kmod-usb-net-qmi-wwan kmod-usb-net-rndis kmod-usb-net-rtl8152 kmod-usb-ohci kmod-usb-printer kmod-usb-serial kmod-usb-serial-cp210x kmod-usb-serial-option kmod-usb-serial-pl2303 kmod-usb-serial-qualcomm kmod-usb-serial-wwan kmod-usb-storage kmod-usb-storage-extras kmod-usb-storage-uas kmod-usb-wdm kmod-usb-xhci-hcd kmod-usb-xhci-mtk kmod-xfrm-interface ksmbd-server libblkid libcares libcomerr libcurl libe2p libexpat libext2fs libfdisk libgcrypt libgmp libgpg-error libimobiledevice libimobiledevice-glue libimobiledevice-utils libkmod liblz4 liblzo libnghttp2 libnl libnl-cli libnl-core libnl-genl libnl-nf libnl-route libopenssl libopenssl-conf libopenssl-devcrypto libopenssl-legacy libpci libpcre2 libplist libqrencode libsmartcols libsqlite3 libss libssh2 libstdcpp libtatsu libuci-lua libudev-zero libusb-1.0 libusbmuxd libxml2 luci-app-aria2 luci-app-cloudflare-tunnel luci-app-dawn luci-app-ksmbd luci-app-p910nd luci-app-usteer luci-i18n-aria2-zh-cn luci-i18n-dashboard-zh-cn luci-i18n-dawn-zh-cn luci-i18n-ksmbd-zh-cn luci-i18n-p910nd-zh-cn luci-i18n-usteer-zh-cn luci-mod-dashboard luci-nginx luci-proto-3g luci-proto-gre luci-proto-mbim luci-proto-ncm luci-proto-openvpn luci-proto-qmi luci-proto-relay luci-proto-vti luci-proto-wireguard luci-proto-xfrm luci-theme-argon minicom nfs-utils nginx-mod-luci nginx-mod-ubus nginx-ssl nginx-ssl-util openvpn-openssl p910nd-helper p910nd-xwrt partx-utils pciids pciutils ppp-mod-pppol2tp printer-support qrencode r8152-firmware relayd sendip tc-tiny tune2fs umbim uqmi usbids usb-modeswitch usbmuxd usbutils ustp uwsgi uwsgi-cgi-plugin uwsgi-luci-support uwsgi-syslog-plugin vti webui-aria2 wget-ssl wireguard-tools wpad-openssl wsdd2 wwan xfrm xl2tpd"
+ CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_planex_vr500="apk-openssl aria2 aria2-openssl base-config-setting-ext4fs blkid blockd block-mount ca-bundle chat cloudflared comgt comgt-ncm curl dawn e2fsprogs ethtool fdisk gdisk gre ip-bridge iptables-mod-dhcpmac iptables-mod-dnetmap jool-tools-netfilter kmod-bonding kmod-crypto-acompress kmod-crypto-cbc kmod-crypto-ccm kmod-crypto-chacha20poly1305 kmod-crypto-cmac kmod-crypto-crc32c kmod-crypto-ctr kmod-crypto-deflate kmod-cryptodev kmod-crypto-ecb kmod-crypto-echainiv kmod-crypto-gcm kmod-crypto-geniv kmod-crypto-gf128 kmod-crypto-ghash kmod-crypto-seqiv kmod-fs-autofs4 kmod-fs-exfat kmod-fs-ext4 kmod-fs-ksmbd kmod-fs-msdos kmod-fs-netfs kmod-fs-ntfs kmod-fs-smbfs-common kmod-fs-vfat kmod-fuse kmod-gpio-button-hotplug kmod-ip6-vti kmod-ipsec kmod-ipsec4 kmod-ipsec6 kmod-ipt-dhcpmac kmod-ipt-dnetmap kmod-ip-vti kmod-jool-netfilter kmod-l2tp kmod-leds-gpio kmod-lib-crc16 kmod-libphy kmod-lib-zlib-deflate kmod-lib-zlib-inflate kmod-mii kmod-nat46 kmod-nls-cp437 kmod-nls-ucs2-utils kmod-oid-registry kmod-ovpn-backports kmod-phy-mtk-tphy kmod-pppol2tp kmod-scsi-core kmod-usb2 kmod-usb3 kmod-usb-common kmod-usb-core kmod-usb-ehci kmod-usb-net kmod-usb-net-asix-ax88179 kmod-usb-net-cdc-ether kmod-usb-net-cdc-mbim kmod-usb-net-cdc-ncm kmod-usb-net-huawei-cdc-ncm kmod-usb-net-ipheth kmod-usb-net-qmi-wwan kmod-usb-net-rndis kmod-usb-net-rtl8152 kmod-usb-ohci kmod-usb-printer kmod-usb-serial kmod-usb-serial-cp210x kmod-usb-serial-option kmod-usb-serial-pl2303 kmod-usb-serial-qualcomm kmod-usb-serial-wwan kmod-usb-storage kmod-usb-storage-extras kmod-usb-storage-uas kmod-usb-wdm kmod-usb-xhci-hcd kmod-usb-xhci-mtk kmod-xfrm-interface ksmbd-server libblkid libcares libcomerr libcurl libe2p libexpat libext2fs libfdisk libgcrypt libgmp libgpg-error libimobiledevice libimobiledevice-glue libimobiledevice-utils libkmod liblz4 liblzo libnghttp2 libnl libnl-cli libnl-core libnl-genl libnl-nf libnl-route libopenssl libopenssl-conf libopenssl-devcrypto libopenssl-legacy libpci libpcre2 libplist libqrencode libsmartcols libsqlite3 libss libssh2 libstdcpp libtatsu libuci-lua libudev-zero libusb-1.0 libusbmuxd libxml2 luci-app-aria2 luci-app-cloudflare-tunnel luci-app-dawn luci-app-ksmbd luci-app-p910nd luci-app-usteer luci-i18n-aria2-zh-cn luci-i18n-dashboard-zh-cn luci-i18n-dawn-zh-cn luci-i18n-ksmbd-zh-cn luci-i18n-p910nd-zh-cn luci-i18n-usteer-zh-cn luci-mod-dashboard luci-nginx luci-proto-3g luci-proto-gre luci-proto-mbim luci-proto-ncm luci-proto-openvpn luci-proto-qmi luci-proto-relay luci-proto-vti luci-proto-wireguard luci-proto-xfrm luci-theme-argon minicom nfs-utils nginx-mod-luci nginx-mod-ubus nginx-ssl nginx-ssl-util openvpn-openssl p910nd-helper p910nd-xwrt partx-utils pciids pciutils ppp-mod-pppol2tp printer-support proto-bonding qrencode r8152-firmware relayd sendip tc-tiny tune2fs umbim uqmi usbids usb-modeswitch usbmuxd usbutils ustp uwsgi uwsgi-cgi-plugin uwsgi-luci-support uwsgi-syslog-plugin vti webui-aria2 wget-ssl wireguard-tools wpad-openssl wsdd2 wwan xfrm xl2tpd"
  # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_plasmacloud_pax1800-lite is not set
-@@ -3542,7 +3542,7 @@ CONFIG_PACKAGE_nload=m
+@@ -3539,7 +3539,7 @@ CONFIG_PACKAGE_nload=m
  #
  # Boot Loaders
  #
@@ -20,7 +20,7 @@ index 0d5a169..71d7b79 100644
  # end of Boot Loaders
  
  #
-@@ -7098,7 +7098,7 @@ CONFIG_PACKAGE_luci-app-aria2=m
+@@ -7087,7 +7087,7 @@ CONFIG_PACKAGE_luci-app-aria2=m
  # CONFIG_PACKAGE_luci-app-crowdsec-firewall-bouncer is not set
  # CONFIG_PACKAGE_luci-app-csshnpd is not set
  CONFIG_PACKAGE_luci-app-dawn=m
@@ -29,7 +29,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-app-dump1090 is not set
  # CONFIG_PACKAGE_luci-app-email is not set
  # CONFIG_PACKAGE_luci-app-eoip is not set
-@@ -7126,8 +7126,8 @@ CONFIG_PACKAGE_luci-app-ledtrig-usbport=m
+@@ -7114,8 +7114,8 @@ CONFIG_PACKAGE_luci-app-ledtrig-usbport=m
  # CONFIG_PACKAGE_luci-app-minidlna is not set
  CONFIG_PACKAGE_luci-app-modemband=m
  # CONFIG_PACKAGE_luci-app-mosquitto is not set
@@ -40,7 +40,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-app-natmap is not set
  # CONFIG_PACKAGE_luci-app-nextdns is not set
  # CONFIG_PACKAGE_luci-app-nlbwmon is not set
-@@ -7137,7 +7137,7 @@ CONFIG_PACKAGE_luci-app-natflow=y
+@@ -7125,7 +7125,7 @@ CONFIG_PACKAGE_luci-app-natflow=y
  # CONFIG_PACKAGE_luci-app-olsr-services is not set
  # CONFIG_PACKAGE_luci-app-olsr-viz is not set
  # CONFIG_PACKAGE_luci-app-omcproxy is not set
@@ -49,7 +49,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-app-openclash is not set
  CONFIG_PACKAGE_luci-app-openlist=m
  # CONFIG_PACKAGE_luci-app-openwisp is not set
-@@ -7173,7 +7173,7 @@ CONFIG_PACKAGE_luci-app-tinyproxy=m
+@@ -7161,7 +7161,7 @@ CONFIG_PACKAGE_luci-app-tinyproxy=m
  # CONFIG_PACKAGE_luci-app-udpxy is not set
  # CONFIG_PACKAGE_luci-app-uhttpd is not set
  # CONFIG_PACKAGE_luci-app-unbound is not set
@@ -58,7 +58,7 @@ index 0d5a169..71d7b79 100644
  CONFIG_PACKAGE_luci-app-usteer=m
  # CONFIG_PACKAGE_luci-app-ustreamer is not set
  # CONFIG_PACKAGE_luci-app-v2raya is not set
-@@ -7225,7 +7225,7 @@ CONFIG_PACKAGE_luci-proto-ncm=m
+@@ -7213,7 +7213,7 @@ CONFIG_PACKAGE_luci-proto-ncm=m
  # CONFIG_PACKAGE_luci-proto-openconnect is not set
  # CONFIG_PACKAGE_luci-proto-openfortivpn is not set
  CONFIG_PACKAGE_luci-proto-openvpn=m
@@ -67,7 +67,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-proto-pppossh is not set
  CONFIG_PACKAGE_luci-proto-qmap=m
  CONFIG_PACKAGE_luci-proto-qmi=m
-@@ -7442,7 +7442,7 @@ CONFIG_PACKAGE_luci-i18n-dawn-zh-cn=m
+@@ -7430,7 +7430,7 @@ CONFIG_PACKAGE_luci-i18n-dawn-zh-cn=m
  # CONFIG_PACKAGE_luci-i18n-ddns-uk is not set
  # CONFIG_PACKAGE_luci-i18n-ddns-vi is not set
  # CONFIG_PACKAGE_luci-i18n-ddns-yua is not set
@@ -76,7 +76,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-i18n-ddns-zh-tw is not set
  # CONFIG_PACKAGE_luci-i18n-firewall-ar is not set
  # CONFIG_PACKAGE_luci-i18n-firewall-bg is not set
-@@ -7634,10 +7634,10 @@ CONFIG_PACKAGE_luci-i18n-ledtrig-usbport-zh-cn=m
+@@ -7622,10 +7622,10 @@ CONFIG_PACKAGE_luci-i18n-ledtrig-usbport-zh-cn=m
  # CONFIG_PACKAGE_luci-i18n-mwan3-uk is not set
  # CONFIG_PACKAGE_luci-i18n-mwan3-vi is not set
  # CONFIG_PACKAGE_luci-i18n-mwan3-yua is not set
@@ -90,7 +90,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-i18n-openlist-ar is not set
  # CONFIG_PACKAGE_luci-i18n-openlist-bg is not set
  # CONFIG_PACKAGE_luci-i18n-openlist-bn is not set
-@@ -7913,7 +7913,7 @@ CONFIG_PACKAGE_luci-i18n-tinyproxy-zh-cn=m
+@@ -7901,7 +7901,7 @@ CONFIG_PACKAGE_luci-i18n-tinyproxy-zh-cn=m
  # CONFIG_PACKAGE_luci-i18n-upnp-uk is not set
  # CONFIG_PACKAGE_luci-i18n-upnp-vi is not set
  # CONFIG_PACKAGE_luci-i18n-upnp-yua is not set
@@ -99,7 +99,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_luci-i18n-upnp-zh-tw is not set
  # CONFIG_PACKAGE_luci-i18n-usteer-bn is not set
  # CONFIG_PACKAGE_luci-i18n-usteer-cs is not set
-@@ -8230,7 +8230,7 @@ CONFIG_PACKAGE_iptables-nft=y
+@@ -8218,7 +8218,7 @@ CONFIG_PACKAGE_iptables-nft=y
  
  # CONFIG_PACKAGE_miniupnpc is not set
  # CONFIG_PACKAGE_miniupnpd-iptables is not set
@@ -108,7 +108,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_natpmpc is not set
  CONFIG_PACKAGE_nftables-json=y
  # CONFIG_PACKAGE_nftables-nojson is not set
-@@ -8293,7 +8293,7 @@ CONFIG_FREERADIUS3_OPENSSL=y
+@@ -8281,7 +8281,7 @@ CONFIG_FREERADIUS3_OPENSSL=y
  # CONFIG_PACKAGE_bind-tools-gssapi is not set
  # CONFIG_BIND_JEMALLOC is not set
  # CONFIG_PACKAGE_coredns is not set
@@ -117,7 +117,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_ddns-scripts-aliyun is not set
  # CONFIG_PACKAGE_ddns-scripts-beget is not set
  # CONFIG_PACKAGE_ddns-scripts-blazingfast is not set
-@@ -8321,10 +8321,10 @@ CONFIG_PACKAGE_ddns-scripts=y
+@@ -8309,10 +8309,10 @@ CONFIG_PACKAGE_ddns-scripts=y
  # CONFIG_PACKAGE_ddns-scripts-route53 is not set
  # CONFIG_PACKAGE_ddns-scripts-scaleway is not set
  # CONFIG_PACKAGE_ddns-scripts-servercow is not set
@@ -130,7 +130,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_dns-over-https is not set
  # CONFIG_PACKAGE_dnscrypt-proxy2 is not set
  # CONFIG_PACKAGE_dnsdist is not set
-@@ -8573,7 +8573,7 @@ CONFIG_PACKAGE_ip-full=y
+@@ -8561,7 +8561,7 @@ CONFIG_PACKAGE_ip-full=y
  # CONFIG_PACKAGE_lldpd is not set
  # CONFIG_PACKAGE_mrmctl is not set
  # CONFIG_PACKAGE_mwan3 is not set
@@ -139,7 +139,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_nstat is not set
  # CONFIG_PACKAGE_olsrd is not set
  # CONFIG_PACKAGE_pbr is not set
-@@ -8772,7 +8772,7 @@ CONFIG_OPENVPN_openssl_ENABLE_PORT_SHARE=y
+@@ -8757,7 +8757,7 @@ CONFIG_OPENVPN_openssl_ENABLE_PORT_SHARE=y
  CONFIG_OPENVPN_openssl_ENABLE_DCO=y
  CONFIG_OPENVPN_openssl_ENABLE_SMALL=y
  # CONFIG_PACKAGE_openvpn-wolfssl is not set
@@ -148,7 +148,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_softethervpn-base is not set
  # CONFIG_PACKAGE_softethervpn-bridge is not set
  # CONFIG_PACKAGE_softethervpn-client is not set
-@@ -9108,9 +9108,9 @@ CONFIG_PACKAGE_wpad-openssl=m
+@@ -9099,9 +9099,9 @@ CONFIG_PACKAGE_wpad-openssl=m
  # end of arp-scan
  
  CONFIG_PACKAGE_464xlat=m
@@ -161,7 +161,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_UDPspeeder is not set
  # CONFIG_PACKAGE_aardvark-dns is not set
  # CONFIG_PACKAGE_acme-acmesh is not set
-@@ -9159,7 +9159,7 @@ CONFIG_PACKAGE_chat=m
+@@ -9150,7 +9150,7 @@ CONFIG_PACKAGE_chat=m
  # CONFIG_PACKAGE_dmapd is not set
  # CONFIG_PACKAGE_dnstap is not set
  # CONFIG_PACKAGE_dnstop is not set
@@ -170,7 +170,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_esp2net is not set
  # CONFIG_PACKAGE_etherwake is not set
  # CONFIG_PACKAGE_etherwake-nfqueue is not set
-@@ -9311,9 +9311,9 @@ CONFIG_PACKAGE_openlist=m
+@@ -9302,9 +9302,9 @@ CONFIG_PACKAGE_openlist=m
  CONFIG_PACKAGE_ppp=y
  # CONFIG_PACKAGE_ppp-mod-passwordfd is not set
  # CONFIG_PACKAGE_ppp-mod-pppoa is not set
@@ -182,7 +182,7 @@ index 0d5a169..71d7b79 100644
  # CONFIG_PACKAGE_ppp-mod-radius is not set
  # CONFIG_PACKAGE_ppp-multilink is not set
  # CONFIG_PACKAGE_pppdump is not set
-@@ -10620,10 +10620,10 @@ CONFIG_PACKAGE_luci-app-wizard=y
+@@ -10591,10 +10591,10 @@ CONFIG_PACKAGE_luci-app-wizard=y
  # Fast Forward Stacks
  #
  CONFIG_PACKAGE_kmod-natflow=y
@@ -196,7 +196,7 @@ index 0d5a169..71d7b79 100644
  # end of Fast Forward Stacks
  
  #
-@@ -10664,17 +10664,17 @@ CONFIG_PACKAGE_kmod-rproxy=m
+@@ -10635,17 +10635,17 @@ CONFIG_PACKAGE_kmod-rproxy=m
  # Natcap Support
  #
  CONFIG_PACKAGE_kmod-natcap=y
@@ -219,7 +219,7 @@ index 0d5a169..71d7b79 100644
  # end of Natflow users module support
  
  #
-@@ -10698,7 +10698,7 @@ CONFIG_PACKAGE_p910nd-helper=m
+@@ -10669,7 +10669,7 @@ CONFIG_PACKAGE_p910nd-helper=m
  #
  # Xwan
  #
@@ -228,7 +228,7 @@ index 0d5a169..71d7b79 100644
  # end of Xwan
  
  #
-@@ -10725,7 +10725,7 @@ CONFIG_PACKAGE_kmod-qmi-wwan-q=m
+@@ -10696,7 +10696,7 @@ CONFIG_PACKAGE_kmod-qmi-wwan-q=m
  CONFIG_PACKAGE_quectel-cm=m
  CONFIG_PACKAGE_sendip=m
  # CONFIG_PACKAGE_telnetd-test is not set
