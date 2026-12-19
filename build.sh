@@ -33,7 +33,7 @@ df -h .
 free -m
 
 mkdir -p .build_x
-printf 'CONFIG_VERSION_NUMBER="%s"\n' "$release" >.build_x/env
+printf 'CONFIG_VERSION_NUMBER="%s-AP"\n' "$release" >.build_x/env
 if ./feeds/x/rom/lede/make.sh make "-j$jobs"; then
 	sh upload.sh
 else
