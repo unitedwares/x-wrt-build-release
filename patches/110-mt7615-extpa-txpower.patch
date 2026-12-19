@@ -1,29 +1,8 @@
-From: K2P power fix <noreply@local>
-Subject: [PATCH] wifi: mt76: mt7615: raise zero eeprom target power on external-PA boards (K2P)
-
-Phicomm K2P and similar MT7615DN boards with an external PA ship an
-eeprom whose EXT_PA target-power bytes (MT_EE_EXT_PA_2G/5G_TARGET_POWER,
-0xf2/0xf3) are 0x00 while TSSI is disabled (NIC_CONF_1 TSSI bits clear).
-mt7615_init_txpower() then derives every channel's power from the path
-and rate delta alone, and after the DBDC half-power division all
-channels clamp to ~8 dBm, collapsing the coverage cell (openwrt/mt76#531).
-
-Raise a zero target to 0x1e when the external PA is enabled: after
-ceil((0x1e + path_delta + rate_delta)/2) that yields ~23 dBm on 5 GHz,
-matching the JCG Y2 reference board on the same driver. Eeproms with
-non-zero targets and boards without an external PA are untouched.
-Adapted from ptpt52's hack in openwrt/mt76#531 (0x14 for the
-pre-division code).
-
----
- mt7615/init.c | 3 +++
- 1 file changed, 3 insertions(+)
-
 diff --git a/mt7615/init.c b/mt7615/init.c
+index 98268e9..2dc7f8a 100644
 --- a/mt7615/init.c
 +++ b/mt7615/init.c
-@@ -306,5 +306,8 @@
- 			index = mt7615_eeprom_get_target_power_index(dev, chan, j);
+@@ -307,6 +307,9 @@ void mt7615_init_txpower(struct mt7615_dev *dev,
  			if (index < 0)
  				continue;
  
@@ -31,3 +10,5 @@ diff --git a/mt7615/init.c b/mt7615/init.c
 +				eep[index] = 0x1e;
 +
  			target_power = max(target_power, eep[index]);
+ 		}
+ 
