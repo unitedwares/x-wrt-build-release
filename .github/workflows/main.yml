@@ -74,11 +74,17 @@ jobs:
     - name: Apply local patches
       run: |
         mkdir -p x-wrt/package/kernel/mt76/patches
-        cp patches/*.patch x-wrt/package/kernel/mt76/patches/
+        cp patches/110-*.patch x-wrt/package/kernel/mt76/patches/
         ls -l x-wrt/package/kernel/mt76/patches/
 
     - name: Update feeds
       run: cd x-wrt && ./scripts/feeds update -a
+
+    - name: Apply luci feed patch
+      run: |
+        cd x-wrt/feeds/luci
+        git apply "$GITHUB_WORKSPACE/patches/120-luci-www-perms.patch"
+        git diff --stat
 
     - name: Install feeds
       run: cd x-wrt && ./scripts/feeds install -a
