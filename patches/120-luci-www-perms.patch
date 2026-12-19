@@ -1,11 +1,11 @@
 diff --git a/luci.mk b/luci.mk
-index 9f22f29..269e84d 100644
+index 44edd0aa..86091761 100644
 --- a/luci.mk
 +++ b/luci.mk
-@@ -260,6 +260,7 @@ define Package/$(PKG_NAME)/install
+@@ -259,6 +259,7 @@ define Package/$(PKG_NAME)/install
+ 	$(call Build/Install/Default)
  	$(CP) $(PKG_INSTALL_DIR)/* $(1)/
   endif
- 	chmod -R go-w $(1)/
 +	[ ! -d $(1)/www ] || chmod -R a+rX $(1)/www
  endef
  
