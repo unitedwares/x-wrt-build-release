@@ -1,5 +1,5 @@
 diff --git a/rom/lede/config.ramips-mt7621 b/rom/lede/config.ramips-mt7621
-index 6ee6249..2daf4dd 100644
+index 6ee6249..a2071b8 100644
 --- a/rom/lede/config.ramips-mt7621
 +++ b/rom/lede/config.ramips-mt7621
 @@ -606,7 +606,7 @@ CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_openfi_5pro="apk-openssl aria
@@ -58,15 +58,6 @@ index 6ee6249..2daf4dd 100644
  CONFIG_PACKAGE_luci-app-usteer=m
  # CONFIG_PACKAGE_luci-app-ustreamer is not set
  # CONFIG_PACKAGE_luci-app-v2raya is not set
-@@ -7213,7 +7213,7 @@ CONFIG_PACKAGE_luci-proto-ncm=m
- # CONFIG_PACKAGE_luci-proto-openconnect is not set
- # CONFIG_PACKAGE_luci-proto-openfortivpn is not set
- CONFIG_PACKAGE_luci-proto-openvpn=m
--CONFIG_PACKAGE_luci-proto-ppp=y
-+# CONFIG_PACKAGE_luci-proto-ppp is not set
- # CONFIG_PACKAGE_luci-proto-pppossh is not set
- CONFIG_PACKAGE_luci-proto-qmap=m
- CONFIG_PACKAGE_luci-proto-qmi=m
 @@ -7430,7 +7430,7 @@ CONFIG_PACKAGE_luci-i18n-dawn-zh-cn=m
  # CONFIG_PACKAGE_luci-i18n-ddns-uk is not set
  # CONFIG_PACKAGE_luci-i18n-ddns-vi is not set
