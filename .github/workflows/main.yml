@@ -4,7 +4,7 @@
 #   Author: ptpt52
 #=================================================
 
-name: x-wrt-23.06_b202307110013=ath79-generic
+name: x-wrt-26.10_b202612011010=ramips-mt7621
 
 on: 
   release:
@@ -88,7 +88,7 @@ jobs:
         cp release.tag x-wrt/
         cd x-wrt || exit
         echo "$(nproc) thread build."
-        TARGET=ath79-generic sh build.sh "$(nproc)"
+        TARGET=ramips-mt7621 sh build.sh "$(nproc)"
 
     - name : Upload make.log if failure
       uses: actions/upload-artifact@v4
@@ -100,6 +100,6 @@ jobs:
     - name : Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: x-wrt-23.06_b202307110013=ath79-generic
+        name: x-wrt-26.10_b202612011010=ramips-mt7621
         path: x-wrt/rom/
         if-no-files-found: error
