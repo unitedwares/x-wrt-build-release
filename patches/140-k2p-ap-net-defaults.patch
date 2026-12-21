@@ -1,0 +1,229 @@
+diff --git a/package/base-files/files/etc/init.d/lan-fallback b/package/base-files/files/etc/init.d/lan-fallback
+new file mode 100755
+index 0000000..eba8b7d
+--- /dev/null
++++ b/package/base-files/files/etc/init.d/lan-fallback
+@@ -0,0 +1,19 @@
++#!/bin/sh /etc/rc.common
++# lan-fallback watchdog: verify DHCP first at every boot; fall back to
++# router mode on 192.168.30.1 only when no lease arrives. See
++# /usr/sbin/lan-fallback.
++
++START=99
++STOP=01
++
++boot() {
++	# Let netifd/udhcpc settle, then evaluate once per boot.
++	(
++		sleep 120
++		/usr/sbin/lan-fallback trial
++	) &
++}
++
++start() {
++	/usr/sbin/lan-fallback trial
++}
+diff --git a/package/base-files/files/etc/uci-defaults/90-k2p-ap-net-defaults b/package/base-files/files/etc/uci-defaults/90-k2p-ap-net-defaults
+new file mode 100755
+index 0000000..2956dab
+--- /dev/null
++++ b/package/base-files/files/etc/uci-defaults/90-k2p-ap-net-defaults
+@@ -0,0 +1,53 @@
++#!/bin/sh
++# K2P AP firmware: sane out-of-the-box networking.
++#
++# Factory first boot generates lan as static 192.168.15.1/24 (the
++# config_generate fallback) with the lan-side dnsmasq DHCP/RA server
++# sections enabled. On a network whose upstream router also defaults to
++# 192.168.15.1 (the x-wrt default) that address conflicts, and the K2P
++# would shadow the upstream DHCP server with its own.
++#
++# This script converts the factory placeholder to a plain DHCP client and
++# disables the lan-side servers, so the K2P behaves like an AP out of the
++# box. Deliberate user configurations are never touched, and neither is the
++# fakemesh placeholder (auto='0'), which fakemesh's agent_lost_ac recovery
++# relies on staying a static interface.
++#
++# A watchdog (/usr/sbin/lan-fallback, installed below) then verifies at
++# every boot that the DHCP client actually obtained a lease; only when no
++# lease arrives does it switch lan to router mode on 192.168.30.1 with its
++# own DHCP server, so the device stays configurable without an upstream
++# network.
++
++[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "phicomm,k2p" ] || exit 0
++
++# Install the fallback watchdog unconditionally; it self-guards (it skips
++# while fakemesh is enabled or lan autostart is disabled).
++/etc/init.d/lan-fallback enable
++if [ -x /etc/init.d/cron ]; then
++	grep -q 'lan-fallback probe' /etc/crontabs/root 2>/dev/null || \
++		echo '*/5 * * * * /usr/sbin/lan-fallback probe' >> /etc/crontabs/root
++	/etc/init.d/cron enable 2>/dev/null
++	/etc/init.d/cron restart 2>/dev/null
++fi
++
++# Convert only the factory placeholder: static 192.168.15.1 with autostart.
++[ "$(uci -q get network.lan.proto)" = "static" ] || exit 0
++uci -q get network.lan.ipaddr | grep -q '^192\.168\.15\.1\(/\|$\)' || exit 0
++[ "$(uci -q get network.lan.auto)" != "0" ] || exit 0
++
++uci -q delete network.lan.ipaddr
++uci set network.lan.proto='dhcp'
++
++# An AP must not shadow an upstream DHCP/RA server.
++uci set dhcp.lan.ignore='1'
++uci set dhcp.lan.ra='disabled'
++uci set dhcp.lan.dhcpv6='disabled'
++
++# Watchdog state marker (1 = router-mode fallback currently applied).
++uci set network.lan.fallback='0'
++uci commit network
++uci commit dhcp
++
++logger -t lan-fallback "K2P AP defaults applied: lan=DHCP client, lan servers disabled, fallback watchdog installed"
++exit 0
+diff --git a/package/base-files/files/usr/sbin/lan-fallback b/package/base-files/files/usr/sbin/lan-fallback
+new file mode 100755
+index 0000000..790f692
+--- /dev/null
++++ b/package/base-files/files/usr/sbin/lan-fallback
+@@ -0,0 +1,139 @@
++#!/bin/sh
++# lan-fallback: DHCP-first LAN with router-mode fallback (K2P AP builds).
++#
++# trial (run at boot +120s by /etc/init.d/lan-fallback):
++#   Verify the DHCP client actually obtained a lease. If not, switch lan to
++#   static 192.168.30.1/24 and enable the lan-side DHCP server (router
++#   mode) so the device stays configurable without an upstream network.
++# probe (run every 5 min by cron):
++#   While in router-mode fallback, look for an upstream DHCP server (our own
++#   server is stopped first so the probe cannot answer itself); when one
++#   appears, return to DHCP client mode. Also converts a revived factory
++#   placeholder lan (static 192.168.15.1, e.g. after fakemesh was disabled)
++#   back to a DHCP client.
++#
++# Both modes skip entirely while fakemesh is enabled (meshx0 owns the
++# bridged LAN) or while lan autostart is disabled (deliberate config).
++
++FALLBACK_IP='192.168.30.1/24'
++LEASE_WAIT=120
++PROBE_IF='br-lan'
++PROBE_MARK=/tmp/lan-fallback-probe-bound
++PROBE_SCRIPT=/tmp/lan-fallback-probe.script
++
++fakemesh_enabled() {
++	[ "$(uci -q get fakemesh.default.enabled)" = "1" ]
++}
++
++lan_autostart() {
++	[ "$(uci -q get network.lan.auto)" != "0" ]
++}
++
++lan_has_lease() {
++	local st
++	st="$(ifstatus lan 2>/dev/null)" || return 1
++	[ "$(printf '%s' "$st" | jsonfilter -e '@.proto' 2>/dev/null)" = "dhcp" ] || return 1
++	printf '%s' "$st" | jsonfilter -e '@["ipv4-address"][0].address' 2>/dev/null | grep -q .
++}
++
++# $1: 1 = enable lan DHCP server, anything else = disable it
++set_servers() {
++	if [ "$1" = "1" ]; then
++		[ -n "$(uci -q get dhcp.lan.ignore)" ] && uci -q delete dhcp.lan.ignore
++	else
++		uci set dhcp.lan.ignore='1'
++	fi
++}
++
++# Switch lan back to a plain DHCP client with the lan servers disabled.
++to_dhcp_client() {
++	uci set network.lan.proto='dhcp'
++	[ -n "$(uci -q get network.lan.ipaddr)" ] && uci -q delete network.lan.ipaddr
++	[ -n "$(uci -q get network.lan.auto)" ] && uci -q delete network.lan.auto
++	uci set network.lan.fallback='0'
++	set_servers 0
++	uci commit network
++	uci commit dhcp
++	/etc/init.d/network restart
++	/etc/init.d/dnsmasq restart
++}
++
++cmd_trial() {
++	if fakemesh_enabled; then
++		logger -t lan-fallback "fakemesh enabled; lan fallback not evaluated"
++		return 0
++	fi
++	if ! lan_autostart; then
++		logger -t lan-fallback "lan autostart disabled; lan fallback not evaluated"
++		return 0
++	fi
++
++	if [ "$(uci -q get network.lan.fallback)" = "1" ]; then
++		# Previous boot ended in router mode: retry DHCP first.
++		to_dhcp_client
++		logger -t lan-fallback "retrying DHCP after router-mode fallback"
++	fi
++
++	i=0
++	while [ "$i" -lt "$LEASE_WAIT" ]; do
++		if lan_has_lease; then
++			logger -t lan-fallback "DHCP lease confirmed; staying in AP mode"
++			return 0
++		fi
++		sleep 5
++		i=$((i + 5))
++	done
++
++	# No lease: router-mode fallback so the device stays configurable.
++	uci set network.lan.proto='static'
++	uci set network.lan.ipaddr="$FALLBACK_IP"
++	uci set network.lan.fallback='1'
++	set_servers 1
++	uci commit network
++	uci commit dhcp
++	/etc/init.d/network restart
++	/etc/init.d/dnsmasq restart
++	logger -t lan-fallback "no DHCP lease after ${LEASE_WAIT}s: router mode ${FALLBACK_IP} enabled for configuration"
++}
++
++cmd_probe() {
++	fakemesh_enabled && return 0
++	lan_autostart || return 0
++
++	# Revived factory placeholder (e.g. fakemesh was disabled and lan came
++	# back up as static 192.168.15.1): convert to a DHCP client.
++	if [ "$(uci -q get network.lan.proto)" = "static" ] && \
++	   uci -q get network.lan.ipaddr | grep -q '^192\.168\.15\.1\(/\|$\)' && \
++	   ifstatus lan 2>/dev/null | grep -q '"up": true'; then
++		to_dhcp_client
++		logger -t lan-fallback "revived factory placeholder lan converted to DHCP client"
++		return 0
++	fi
++
++	# Router-mode fallback: look for an upstream DHCP server.
++	[ "$(uci -q get network.lan.fallback)" = "1" ] || return 0
++
++	rm -f "$PROBE_MARK"
++	cat > "$PROBE_SCRIPT" <<'EOS'
++#!/bin/sh
++[ "$1" = "bound" ] && touch /tmp/lan-fallback-probe-bound
++exit 0
++EOS
++	chmod +x "$PROBE_SCRIPT"
++	# Stop our own DHCP server so the probe cannot answer itself.
++	/etc/init.d/dnsmasq stop 2>/dev/null
++	timeout 15 udhcpc -f -t 0 -i "$PROBE_IF" -s "$PROBE_SCRIPT" >/dev/null 2>&1
++	/etc/init.d/dnsmasq start 2>/dev/null
++	rm -f "$PROBE_SCRIPT"
++	if [ -f "$PROBE_MARK" ]; then
++		rm -f "$PROBE_MARK"
++		to_dhcp_client
++		logger -t lan-fallback "upstream DHCP server detected; returned to DHCP client mode"
++	fi
++}
++
++case "$1" in
++	trial) cmd_trial ;;
++	probe) cmd_probe ;;
++	*) echo "usage: $0 {trial|probe}" >&2; exit 1 ;;
++esac

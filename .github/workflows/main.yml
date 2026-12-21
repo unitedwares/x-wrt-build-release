@@ -77,6 +77,12 @@ jobs:
         cp patches/110-*.patch x-wrt/package/kernel/mt76/patches/
         ls -l x-wrt/package/kernel/mt76/patches/
 
+    - name: Apply x-wrt patch (k2p ap net defaults)
+      run: |
+        cd x-wrt
+        git apply "$GITHUB_WORKSPACE/patches/140-k2p-ap-net-defaults.patch"
+        git status --short package/base-files/files | head -5
+
     - name: Update feeds
       run: cd x-wrt && ./scripts/feeds update -a
 
